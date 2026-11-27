@@ -120,6 +120,7 @@
     blender
     gcc
     hyprpaper
+    spotify
   ];
 
   fonts.packages = with pkgs; [
