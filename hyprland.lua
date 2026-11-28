@@ -50,9 +50,14 @@ local menu        = "hyprlauncher"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
-hl.on("hyprland.start", function () 
+hl.exec_cmd("touch /tmp/hypr-lua-loaded")
+
+hl.on("hyprland.start", function ()
+  hl.exec_cmd("touch /tmp/hypr-start-fired")
   hl.exec_cmd(terminal)
-  hl.exec_cmd("waybar & hyprpaper")
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd([[sh -c 'sleep 1 && hyprctl hyprpaper wallpaper "eDP-1, /home/atsuiiw/Pictures/wallpapers/wallpaper.png, cover"']])
 end)
 
 
