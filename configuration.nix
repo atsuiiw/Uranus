@@ -121,6 +121,7 @@
     gcc
     hyprpaper
     spotify
+    claude-code
   ];
 
   fonts.packages = with pkgs; [
