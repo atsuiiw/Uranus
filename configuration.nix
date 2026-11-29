@@ -122,6 +122,7 @@
     hyprpaper
     spotify
     claude-code
+    pamixer
   ];
 
   fonts.packages = with pkgs; [
