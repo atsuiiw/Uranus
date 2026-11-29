@@ -16,13 +16,13 @@
       nixosConfigurations = {
 	nixos = lib.nixosSystem {
 	  inherit system;
-	  modules = [ ./configuration.nix ];
+	  modules = [ ./hosts/nixos/configuration.nix ];
 	};
       };
       homeConfigurations = {
 	atsuiiw = home-manager.lib.homeManagerConfiguration {
-	  inherit pkgs; 
-	  modules = [ ./home.nix ];
+	  inherit pkgs;
+	  modules = [ ./home/home.nix ];
 	};
       };
     };

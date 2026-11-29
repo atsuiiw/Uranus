@@ -101,12 +101,12 @@ in
     enable=true;
     shellAliases = myAliases;
   };
-  home.file.".config/hypr/hyprland.lua".source = ./hyprland.lua;
-  home.file.".config/hypr/hyprpaper.lua".source = ./hyprpaper.lua;
+  home.file.".config/hypr/hyprland.lua".source = ./hypr/hyprland.lua;
+  home.file.".config/hypr/hyprpaper.lua".source = ./hypr/hyprpaper.lua;
   home.file.".config/rofi".source = ./rofi;
   home.file.".config/waybar".source = ./waybar;
-  home.file.".config/hypr/hyprlock.conf".source = ./hyprlock.conf;
-  home.file.".config/hypr/hypridle.conf".source = ./hypridle.conf;
+  home.file.".config/hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
+  home.file.".config/hypr/hypridle.conf".source = ./hypr/hypridle.conf;
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }
