@@ -4,6 +4,12 @@
 
 { config, pkgs, ... }:
 
+let
+  hyprlockSddmTheme = pkgs.runCommand "hyprlock-sddm-theme" { } ''
+    mkdir -p $out/share/sddm/themes/hyprlock
+    cp -r ${./sddm-theme}/* $out/share/sddm/themes/hyprlock/
+  '';
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -56,6 +62,8 @@
   services.displayManager.sddm = {
 	enable = true;
 	wayland.enable = true;
+	theme = "hyprlock";
+	extraPackages = [ pkgs.qt6.qt5compat ];
   };
   services.desktopManager.plasma6.enable = true;
 
@@ -146,6 +154,7 @@
     claude-code
     pamixer
     brave
+    zed-editor
 
     # Hyprland session essentials
     hyprpolkitagent
@@ -159,6 +168,8 @@
 
     # General use
     imv
+
+    hyprlockSddmTheme
   ];
 
   fonts.packages = with pkgs; [
