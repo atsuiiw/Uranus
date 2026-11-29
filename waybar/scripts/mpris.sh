@@ -1,13 +1,24 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-if ! status=$(playerctl status 2>/dev/null) || [ "$status" = "Stopped" ]; then
+mapfile -t players < <(playerctl -a metadata --format '{{status}}|{{artist}}|{{title}}' 2>/dev/null)
+
+chosen=""
+for line in "${players[@]}"; do
+    [[ "$line" == Playing\|* ]] && chosen="$line" && break
+done
+if [ -z "$chosen" ]; then
+    for line in "${players[@]}"; do
+        [[ "$line" == Paused\|* ]] && chosen="$line" && break
+    done
+fi
+
+if [ -z "$chosen" ]; then
     echo '{"text": "", "class": "stopped"}'
     exit 0
 fi
 
-artist=$(playerctl metadata artist 2>/dev/null)
-title=$(playerctl metadata title 2>/dev/null)
+IFS='|' read -r status artist title <<< "$chosen"
 text="${artist:+$artist - }${title}"
 
 case "$status" in
