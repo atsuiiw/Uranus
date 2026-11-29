@@ -5,9 +5,20 @@
 { config, pkgs, ... }:
 
 let
+  # Change this path to switch the SDDM login background to a different image.
+  # Must be a path inside this repo (flake evaluation is pure and can't read
+  # arbitrary paths like ~/Pictures outside the flake's source tree).
+  sddmWallpaper = ./sddm-theme/wallpaper.jpg;
+
+  sddmMainQml = pkgs.replaceVars ./sddm-theme/Main.qml {
+    wallpaper = "${sddmWallpaper}";
+  };
+
   hyprlockSddmTheme = pkgs.runCommand "hyprlock-sddm-theme" { } ''
     mkdir -p $out/share/sddm/themes/hyprlock
     cp -r ${./sddm-theme}/* $out/share/sddm/themes/hyprlock/
+    chmod u+w $out/share/sddm/themes/hyprlock/Main.qml
+    cp ${sddmMainQml} $out/share/sddm/themes/hyprlock/Main.qml
   '';
 in
 {

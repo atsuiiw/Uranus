@@ -22,7 +22,7 @@ Item {
     Image {
         id: wallpaper
         anchors.fill: parent
-        source: "file:///home/atsuiiw/Pictures/wallpapers/wallhaven-jerqyw.jpg"
+        source: "file://@wallpaper@"
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
     }
