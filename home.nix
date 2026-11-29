@@ -105,6 +105,8 @@ in
   home.file.".config/hypr/hyprpaper.lua".source = ./hyprpaper.lua;
   home.file.".config/rofi".source = ./rofi;
   home.file.".config/waybar".source = ./waybar;
+  home.file.".config/hypr/hyprlock.conf".source = ./hyprlock.conf;
+  home.file.".config/hypr/hypridle.conf".source = ./hypridle.conf;
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

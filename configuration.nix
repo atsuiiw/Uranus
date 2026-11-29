@@ -100,7 +100,9 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  programs.hyprland.enable = true;  
+  programs.hyprland.enable = true;
+  security.pam.services.hyprlock = {};
+
 # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -120,6 +122,8 @@
     blender
     gcc
     hyprpaper
+    hyprlock
+    hypridle
     spotify
     claude-code
     pamixer
