@@ -30,6 +30,7 @@ tooltip label {
 #custom-power,
 #custom-mpris,
 #custom-connectivity-toggle,
+#custom-memory,
 #network,
 #bluetooth,
 #battery,
@@ -166,12 +167,13 @@ menuitem:hover {
 
 /* Critical/warning states are functional alerts, not decoration -
    kept as the one deliberate exception to the monotone palette */
-#custom-temperature.critical,
+#custom-memory.critical,
 #battery.critical {
     color: #bf616a;
     background: rgba(191, 97, 106, 0.15);
 }
 
+#custom-memory.warning,
 #battery.warning {
     color: #ab8a5e;
 }
