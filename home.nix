@@ -27,6 +27,10 @@ in
     # # "Hello, world!" when run.
     pkgs.hello
 
+    # Used by the waybar custom/mpris module to read/control media players
+    pkgs.playerctl
+    pkgs.jq
+
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
     # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
@@ -98,6 +102,9 @@ in
     shellAliases = myAliases;
   };
   home.file.".config/hypr/hyprland.lua".source = ./hyprland.lua;
+  home.file.".config/hypr/hyprpaper.lua".source = ./hyprpaper.lua;
+  home.file.".config/rofi".source = ./rofi;
+  home.file.".config/waybar".source = ./waybar;
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

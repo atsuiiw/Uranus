@@ -123,6 +123,7 @@
     spotify
     claude-code
     pamixer
+    brave
   ];
 
   fonts.packages = with pkgs; [
