@@ -102,6 +102,24 @@
 
   programs.hyprland.enable = true;
   security.pam.services.hyprlock = {};
+  security.polkit.enable = true;
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-hyprland pkgs.xdg-desktop-portal-gtk ];
+  };
+
+  # Graphics acceleration (Intel iGPU) - needed for smooth Hyprland
+  # compositing and hardware video decode in the browser.
+  hardware.graphics = {
+    enable = true;
+    extraPackages = [ pkgs.intel-media-driver ];
+  };
+
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+
+  # NVMe SSD
+  services.fstrim.enable = true;
 
 # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -128,12 +146,27 @@
     claude-code
     pamixer
     brave
+
+    # Hyprland session essentials
+    hyprpolkitagent
+    mako
+    grim
+    slurp
+    swappy
+    cliphist
+    wl-clipboard
+    qt6.qtwayland
+
+    # General use
+    imv
   ];
 
   fonts.packages = with pkgs; [
     jetbrains-mono
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
+    noto-fonts
+    noto-fonts-color-emoji
   ];
 
 

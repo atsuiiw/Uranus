@@ -58,6 +58,9 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("waybar")
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hypridle")
+  hl.exec_cmd("hyprpolkitagent")
+  hl.exec_cmd("mako")
+  hl.exec_cmd([[wl-paste --watch cliphist store]])
   hl.exec_cmd([[sh -c 'sleep 1 && hyprctl hyprpaper wallpaper "eDP-1, /home/atsuiiw/Pictures/wallpapers/wallpaper.png, cover"']])
 end)
 
@@ -278,6 +281,10 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("pgrep -x rofi >/dev/null && pkill -x rofi || rofi -show drun"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"), { locked = true })
+
+-- Screenshot (region select, opens swappy for annotation) and clipboard history
+hl.bind("PRINT", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | swappy -f -']]))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd([[sh -c 'cliphist list | rofi -dmenu | cliphist decode | wl-copy']]))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
