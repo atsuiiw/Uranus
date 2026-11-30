@@ -107,6 +107,7 @@ in
   home.file.".config/waybar".source = ./waybar;
   home.file.".config/hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
   home.file.".config/hypr/hypridle.conf".source = ./hypr/hypridle.conf;
+  home.file.".config/kitty".source = ./kitty;
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }
