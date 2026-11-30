@@ -7,8 +7,8 @@
     "gtk-layer-shell": true,
     "height": 50,
     "modules-left": [
-	"custom/power",
-        // "custom/wall",
+	    // "custom/power",
+        "custom/wall",
         "hyprland/workspaces"
     ],
     "modules-center": [
