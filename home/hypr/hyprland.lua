@@ -244,6 +244,7 @@ hl.config({
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
+		scroll_factor = 0.25,
             natural_scroll = true,
         },
     },
