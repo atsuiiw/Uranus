@@ -274,7 +274,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("pgrep -x wlogout >/dev/null || wlogout"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("pgrep -x wlogout >/dev/null || wlogout -b 1 -c 0 -r 0 -L 720 -R 720 -T 400 -B 400"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))

@@ -125,37 +125,37 @@ in
     layout = [
       {
         label = "lock";
-        text = "";
+        text = "Lock";
         keybind = "l";
         action = "pidof hyprlock >/dev/null || hyprlock";
       }
       {
         label = "logout";
-        text = "";
+        text = "Logout";
         keybind = "e";
         action = "hyprctl dispatch exit";
       }
       {
         label = "suspend";
-        text = "";
+        text = "Suspend";
         keybind = "s";
         action = "systemctl suspend";
       }
       {
         label = "hibernate";
-        text = "";
+        text = "Hibernate";
         keybind = "h";
         action = "systemctl hibernate";
       }
       {
         label = "shutdown";
-        text = "⏻";
+        text = "Shutdown";
         keybind = "u";
         action = "systemctl poweroff";
       }
       {
         label = "reboot";
-        text = "";
+        text = "Reboot";
         keybind = "r";
         action = "systemctl reboot";
       }
