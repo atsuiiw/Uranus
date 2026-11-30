@@ -31,6 +31,16 @@ in
     pkgs.playerctl
     pkgs.jq
 
+    pkgs.fzf
+    pkgs.ripgrep
+    pkgs.fd
+    pkgs.bat
+    pkgs.eza
+    pkgs.btop
+    pkgs.fastfetch
+    pkgs.hyprsunset
+    pkgs.networkmanager_dmenu
+
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
     # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
@@ -108,6 +118,50 @@ in
   home.file.".config/hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
   home.file.".config/hypr/hypridle.conf".source = ./hypr/hypridle.conf;
   home.file.".config/kitty".source = ./kitty;
+
+  programs.wlogout = {
+    enable = true;
+    style = ./wlogout/style.css;
+    layout = [
+      {
+        label = "lock";
+        text = "";
+        keybind = "l";
+        action = "pidof hyprlock >/dev/null || hyprlock";
+      }
+      {
+        label = "logout";
+        text = "";
+        keybind = "e";
+        action = "hyprctl dispatch exit";
+      }
+      {
+        label = "suspend";
+        text = "";
+        keybind = "s";
+        action = "systemctl suspend";
+      }
+      {
+        label = "hibernate";
+        text = "";
+        keybind = "h";
+        action = "systemctl hibernate";
+      }
+      {
+        label = "shutdown";
+        text = "⏻";
+        keybind = "u";
+        action = "systemctl poweroff";
+      }
+      {
+        label = "reboot";
+        text = "";
+        keybind = "r";
+        action = "systemctl reboot";
+      }
+    ];
+  };
+
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

@@ -1,0 +1,27 @@
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "FiraCode Nerd Font", "Noto Sans";
+}
+
+window {
+    background-color: #141a24e6;
+}
+
+button {
+    color: #88a9c9;
+    background-color: #1b222eff;
+    border: 1px solid #2e3f52ff;
+    border-radius: 14px;
+    margin: 10px;
+
+    font-size: 42px;
+}
+
+button:focus,
+button:active,
+button:hover {
+    background-color: #5e81ac40;
+    color: #ecf0f1;
+    outline-style: none;
+}
